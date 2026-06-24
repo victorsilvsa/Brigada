@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EXTINMAIS — Cadastro de Brigadista</title>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="pl-ring-wrap">
+      <div class="pl-ring"></div>
+      <div class="pl-ring2"></div>
+      <div class="pl-core" id="plCore"><i class="fas fa-fire-extinguisher"></i></div>
+    </div>
+    <div class="pl-brand">EXTINMAIS</div>
+    <div class="pl-sub">Cadastro de Brigadista</div>
+    <div class="pl-bar">
+      <div class="pl-fill" id="plFill"></div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app">
+    <div class="shell">
+
+      <!-- LEFT PANEL -->
+      <aside class="left-panel">
+        <div class="lp-logo" id="lpLogo">
+          <img id="lpLogoImg" src="" alt="">
+          <i class="fas fa-fire-extinguisher" id="lpIco"></i>
+        </div>
+        <p class="lp-brand">EXTINMAIS</p>
+        <h1 class="lp-title">Brigada de<br><em>Incêndio</em></h1>
+        <p class="lp-desc">Preencha as etapas à direita. Seus dados aparecem aqui conforme você avança.</p>
+
+        <div class="progress-tracker" id="progressTracker">
+          <div class="pt-item">
+            <div class="pt-dot" id="ptDot0">1</div>
+            <div class="pt-body">
+              <div class="pt-label" id="ptLabel0">Empresa</div>
+              <div class="pt-hint" id="ptHint0">Confirme o CNPJ da empresa</div>
+            </div>
+          </div>
+          <div class="pt-item">
+            <div class="pt-dot" id="ptDot1">2</div>
+            <div class="pt-body">
+              <div class="pt-label" id="ptLabel1">Dados pessoais</div>
+              <div class="pt-hint" id="ptHint1">Nome, CPF, RG e contato</div>
+            </div>
+          </div>
+          <div class="pt-item">
+            <div class="pt-dot" id="ptDot2">3</div>
+            <div class="pt-body">
+              <div class="pt-label" id="ptLabel2">Brigada</div>
+              <div class="pt-hint" id="ptHint2">Data de início do treinamento</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANEL -->
+      <main class="right-panel" id="formView">
+
+        <!-- Mobile header -->
+        <header class="mob-header">
+          <div class="mh-logo" id="mhLogo">
+            <i class="fas fa-fire-extinguisher" id="mhIco"></i>
+            <img id="mhLogoImg" src="" alt="">
+          </div>
+          <div>
+            <div class="mh-brand">EXTINMAIS</div>
+            <div class="mh-sub">Cadastro de Brigadista</div>
+          </div>
+        </header>
+
+        <div class="form-area">
+
+          <!-- ── STEP 1: EMPRESA ── -->
+          <div class="step-block" id="step0">
+            <div class="step-header">
+              <div class="step-num" id="snum0">1</div>
+              <div class="step-title">Empresa</div>
+              <span class="step-edit-btn" id="sedit0" onclick="editStep(0)"><i class="fas fa-pen"
+                  style="font-size:9px;margin-right:4px;"></i>Editar</span>
+            </div>
+            <div class="step-summary" id="ssum0"></div>
+            <div class="step-body" id="sbody0">
+              <div class="cnpj-row">
+                <div class="field" style="margin:0;">
+                  <label>CNPJ <span class="req">*</span></label>
+                  <input type="text" id="cnpjInput" placeholder="00.000.000/0000-00" maxlength="18" autocomplete="off"
+                    inputmode="numeric">
+                </div>
+                <button id="cnpjBtn" title="Buscar empresa">
+                  <i class="fas fa-search" id="cnpjIco"></i>
+                </button>
+              </div>
+              <div class="co-status" id="coFound">
+                <div class="co-icon"><i class="fas fa-check"></i></div>
+                <div>
+                  <div class="co-name" id="coName">—</div>
+                  <div class="co-cnpj" id="coCnpj">—</div>
+                </div>
+              </div>
+              <div class="co-status" id="coErr">
+                <div class="co-icon"><i class="fas fa-times"></i></div>
+                <div class="co-err-msg" id="coErrMsg">CNPJ não encontrado. Verifique com seu responsável.</div>
+              </div>
+              <button class="btn-next" id="next0" onclick="nextStep(0)" disabled>
+                Confirmar empresa <i class="fas fa-arrow-right" style="font-size:12px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="step-divider" id="div01"></div>
+
+          <!-- ── STEP 2: DADOS PESSOAIS ── -->
+          <div class="step-block" id="step1" style="opacity:0.35;pointer-events:none;">
+            <div class="step-header">
+              <div class="step-num" id="snum1">2</div>
+              <div class="step-title">Dados Pessoais</div>
+              <span class="step-edit-btn" id="sedit1" onclick="editStep(1)"><i class="fas fa-pen"
+                  style="font-size:9px;margin-right:4px;"></i>Editar</span>
+            </div>
+            <div class="step-summary" id="ssum1"></div>
+            <div class="step-body collapsed" id="sbody1" style="max-height:0;">
+              <div class="field">
+                <label>Nome Completo <span class="req">*</span></label>
+                <input type="text" id="nome" placeholder="Seu nome completo" autocomplete="name">
+                <div class="field-err" id="err-nome"><i class="fas fa-exclamation-circle"></i> Informe nome e sobrenome
+                </div>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label>CPF <span class="req">*</span></label>
+                  <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
+                  <div class="field-err" id="err-cpf"><i class="fas fa-exclamation-circle"></i> CPF inválido</div>
+                </div>
+                <div class="field">
+                  <label>RG <span class="req">*</span></label>
+                  <input type="text" id="rg" placeholder="00.000.000-0" maxlength="12">
+                  <div class="field-err" id="err-rg"><i class="fas fa-exclamation-circle"></i> RG inválido</div>
+                </div>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label>Telefone</label>
+                  <input type="tel" id="telefone" placeholder="(00) 00000-0000" maxlength="15" inputmode="tel">
+                  <div class="field-err" id="err-telefone"><i class="fas fa-exclamation-circle"></i> Telefone incompleto
+                  </div>
+                </div>
+                <div class="field">
+                  <label>E-mail <span class="req">*</span></label>
+                  <input type="email" id="email" placeholder="voce@email.com" autocomplete="email" inputmode="email">
+                  <div class="field-err" id="err-email"><i class="fas fa-exclamation-circle"></i> E-mail inválido</div>
+                </div>
+              </div>
+              <button class="btn-next" id="next1" onclick="nextStep(1)">
+                Próximo — Brigada <i class="fas fa-arrow-right" style="font-size:12px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="step-divider" id="div12"></div>
+
+          <!-- ── STEP 3: BRIGADA ── -->
+          <div class="step-block" id="step2" style="opacity:0.35;pointer-events:none;">
+            <div class="step-header">
+              <div class="step-num" id="snum2">3</div>
+              <div class="step-title">Brigada de Incêndio</div>
+              <span class="step-edit-btn" id="sedit2" onclick="editStep(2)"><i class="fas fa-pen"
+                  style="font-size:9px;margin-right:4px;"></i>Editar</span>
+            </div>
+            <div class="step-summary" id="ssum2"></div>
+            <div class="step-body collapsed" id="sbody2" style="max-height:0;">
+              <div class="brigadista-badge">
+                <div class="bb-icon"><i class="fas fa-user-shield"></i></div>
+                <div>
+                  <div class="bb-label">Função atribuída automaticamente</div>
+                  <div class="bb-value">Brigadista</div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Data de Início do Treinamento <span class="req">*</span></label>
+                <input type="date" id="dataInicio">
+                <div class="field-hint"><i class="fas fa-calendar-day"></i> Preenchido com a data de hoje</div>
+                <div class="venc-chip" id="vencChip">
+                  <i class="fas fa-calendar-times"></i>
+                  Vence em: <strong id="vencDate">—</strong>
+                </div>
+              </div>
+              <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <div>A <strong>data de vencimento</strong> é calculada automaticamente como <strong>1 ano</strong> após
+                  o início do treinamento.</div>
+              </div>
+              <!-- Desktop submit inside step body -->
+              <button class="btn-next desktop-submit-btn" id="submitBtnDesktop" onclick="submitForm()">
+                <div class="spin" id="spinDesktop"></div>
+                <i class="fas fa-paper-plane" id="icoDesktop"></i>
+                <span>Enviar Cadastro</span>
+              </button>
+            </div>
+          </div>
+
+        </div><!-- /form-area -->
+      </main>
+
+      <!-- Mobile sticky footer -->
+      <div class="mob-footer" id="mobFooter" style="display:none;">
+        <button class="btn-next" id="submitBtnMobile" onclick="submitForm()">
+          <div class="spin" id="spinMobile"></div>
+          <i class="fas fa-paper-plane" id="icoMobile"></i>
+          Enviar Cadastro
+        </button>
+      </div>
+
+    </div><!-- /shell -->
+
+    <!-- SUCCESS — posição fixed, aparece por cima de tudo sem scroll -->
+    <div id="successView">
+      <div class="succ-anim"><i class="fas fa-check"></i></div>
+      <h2 class="succ-title">Cadastro realizado!</h2>
+      <p class="succ-sub">Você foi registrado com sucesso como brigadista da empresa.</p>
+      <div class="succ-card" id="succCard"></div>
+      <button class="btn-novo" onclick="resetAll()"><i class="fas fa-plus"></i> Novo cadastro</button>
+    </div>
+
+  </div><!-- /app -->
+
+  <div id="toast"><i id="tIco"></i><span id="tMsg"></span></div>
+
+  <script src="script.js">
+    
+  </script>
+</body>
+
+</html>
